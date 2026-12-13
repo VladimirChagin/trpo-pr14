@@ -1,0 +1,8 @@
+Options API,Composition API,Файл
+data.items,ref([]),src/useItems.js
+computed.visibleItems,computed,src/useItems.js
+methods.toggleFavorite,toggleFavorite,src/useItems.js
+mounted,onMounted,src/App.vue
+props,defineProps,src/components/ItemCard.vue
+emits,defineEmits,src/components/ItemCard.vue
+data.title,reactive,src/components/GameForm.vue

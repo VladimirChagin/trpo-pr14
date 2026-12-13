@@ -1,0 +1,22 @@
+[
+  {
+    "items": [],
+    "expected": "empty"
+  },
+  {
+    "items": [
+      {
+        "id": 1
+      }
+    ],
+    "expected": "error"
+  },
+  {
+    "query": " ЛУН ",
+    "expected": 1
+  },
+  {
+    "title": "   ",
+    "expected": "Введите название игры"
+  }
+]
