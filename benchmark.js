@@ -7,7 +7,7 @@ for (const { size, step } of cases) {
   catalog.onlyFavorites.value = true
   const samples = []
   for (let i = 0; i < 12; i++) {
-    catalog.favorites.value = Array.from({ length: size / step }, (_, k) => k * step)
+    catalog.favorites.value = new Set(Array.from({ length: size / step }, (_, k) => k * step))
     const start = performance.now()
     if (catalog.count.value !== size / step) throw new Error('Неверный результат')
     if (i > 0) samples.push(performance.now() - start)

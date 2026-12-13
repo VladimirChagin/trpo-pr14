@@ -7,7 +7,7 @@ export function useItems() {
   const states = ref({})
   const query = ref('')
   const category = ref('')
-  const favorites = ref([])
+  const favorites = ref(new Set())
   const onlyFavorites = ref(false)
   const loading = ref(true)
   const error = ref(false)
@@ -20,7 +20,7 @@ export function useItems() {
     const term = normalize(query.value)
     return items.value.filter(game =>
       (!category.value || game.category === category.value) &&
-      (!onlyFavorites.value || favorites.value.includes(game.id)) &&
+      (!onlyFavorites.value || favorites.value.has(game.id)) &&
       normalize(game.title).includes(term)
     )
   })
@@ -41,10 +41,10 @@ export function useItems() {
   }
 
   function toggleFavorite(id) {
-    if (favorites.value.includes(id)) {
-      favorites.value = favorites.value.filter(value => value !== id)
+    if (favorites.value.has(id)) {
+      favorites.value.delete(id)
     } else {
-      favorites.value.push(id)
+      favorites.value.add(id)
     }
   }
 
