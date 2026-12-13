@@ -12,12 +12,16 @@ export function useItems() {
   const loading = ref(true)
   const error = ref(false)
 
+  function normalize(text) {
+    return text.trim().toLowerCase().replace(/\s+/g, ' ')
+  }
+
   const visibleItems = computed(() => {
-    const term = query.value.trim().toLowerCase()
+    const term = normalize(query.value)
     return items.value.filter(game =>
       (!category.value || game.category === category.value) &&
       (!onlyFavorites.value || favorites.value.includes(game.id)) &&
-      game.title.toLowerCase().includes(term)
+      normalize(game.title).includes(term)
     )
   })
   const count = computed(() => visibleItems.value.length)

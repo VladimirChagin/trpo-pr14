@@ -16,7 +16,7 @@ export async function loadCatalog(onStates) {
   const hasText = value => typeof value === 'string' && value.trim()
   const validGame = game => Number.isSafeInteger(game.id) && game.id > 0 &&
     hasText(game.title) && filters.includes(game.category) &&
-    Number.isInteger(game.minutes) && game.minutes > 0 && game.minutes <= 600
+    (game.minutes == null || (Number.isInteger(game.minutes) && game.minutes > 0 && game.minutes <= 600))
 
   if (!Array.isArray(filters) || !filters.length || !filters.every(hasText) ||
       new Set(filters).size !== filters.length ||
@@ -26,4 +26,3 @@ export async function loadCatalog(onStates) {
   }
   return { items, filters, states }
 }
-
